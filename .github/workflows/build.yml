@@ -12,7 +12,8 @@ jobs:
           g++ -std=c++11 -Wall -Wextra -Werror -fsanitize=address,undefined -no-pie -Itests -Isrc tests/test.cpp -o /tmp/test
           /tmp/test
           g++ -std=c++11 -Wall -Wextra -Werror -fsanitize=address,undefined -no-pie -Itests -Isrc tests/time.cpp src/*Sync.cpp src/*Calendar.cpp src/*I2cClock.cpp -o /tmp/time-test
-          /tmp/time-test      - name: Check PhoneSetup retry timing
+          /tmp/time-test
+      - name: Check PhoneSetup retry timing
         run: |
           g++ -std=c++11 -Wall -Wextra -Werror tests/phone_retry.cpp -o /tmp/phone-retry
           /tmp/phone-retry
