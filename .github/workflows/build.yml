@@ -40,6 +40,9 @@ jobs:
           URL=https://espressif.github.io/arduino-esp32/package_esp32_index.json
           arduino-cli core update-index --additional-urls "$URL"
           arduino-cli core install esp32:esp32@3.3.6 --additional-urls "$URL"
+      - name: Install optional PhoneSetup dependency
+        run: arduino-cli lib install "WiFiManager@2.0.17"
+
       - name: Compile all examples
         run: |
           for sketch in examples/*; do
