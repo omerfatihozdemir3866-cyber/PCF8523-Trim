@@ -11,6 +11,8 @@ jobs:
         run: |
           g++ -std=c++11 -Wall -Wextra -Werror -fsanitize=address,undefined -no-pie -Itests -Isrc tests/test.cpp -o /tmp/test
           /tmp/test
+          g++ -std=c++11 -Wall -Wextra -Werror -fsanitize=address,undefined -no-pie -Itests -Isrc tests/time.cpp src/*Sync.cpp src/*Calendar.cpp src/*I2cClock.cpp -o /tmp/time-test
+          /tmp/time-test
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -18,7 +20,7 @@ jobs:
       - uses: arduino/arduino-lint-action@v2
         with:
           project-type: library
-          library-manager: submit
+          compliance: specification
 
   examples:
     runs-on: ubuntu-latest

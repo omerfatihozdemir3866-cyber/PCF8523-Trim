@@ -8,6 +8,8 @@
 class TwoWire {
  public:
   uint8_t address = 0x68, regs[256] = {};
+  void (*onWrite)(uint8_t) = nullptr;
+  void (*onRead)(uint8_t) = nullptr;
   int writes=0, failAt=-1;
   bool nack = false, shortRead = false, failWrite = false;
   void beginTransmission(uint8_t a) { selected = a; length = 0; }
@@ -25,11 +27,13 @@ class TwoWire {
     assert(stop);
     assert(index + length - 1 <= 64);
     if (address==0x51 && index==1) buffer[1] &= (regs[1] | 0xF3);
+    if (onWrite) onWrite(index);
     memcpy(regs + index, buffer + 1, length - 1);
     return 0;
   }
   size_t requestFrom(uint8_t a, size_t n, bool stop) {
     assert(a == address && stop);
+    if (onRead) onRead(index);
     return shortRead ? n - 1 : n;
   }
   int read() { return regs[index++]; }
