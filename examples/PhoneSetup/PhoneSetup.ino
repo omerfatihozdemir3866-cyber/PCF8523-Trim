@@ -1,3 +1,4 @@
+#define UTC_OFFSET_MINUTES 180                // Display only: Türkiye UTC+3 = 180, UTC = 0
 // Set true only on a PCF8523 board wired for standard battery switchover.
 // false preserves the current mode. It does not disable an existing backup.
 constexpr bool ENABLE_PCF8523_BACKUP = false;
@@ -8,6 +9,7 @@ constexpr bool ENABLE_PCF8523_BACKUP = false;
 #include <esp_system.h>
 #include "ClockPortal.h"
 #include "Retry.h"
+#include "LocalTime.h"
 
 #include <PCF8523TrimTime.h>
 pcf8523trim_time::AutoClock service;
@@ -22,11 +24,10 @@ void startClock() {
 
 void printClock() {
   pcf8523trim_time::DateTime t;
-  if (service.read(t))
-    Serial.printf("%04u-%02u-%02u %02u:%02u:%02u UTC\n", unsigned(t.year),
-                  unsigned(t.month), unsigned(t.day), unsigned(t.hour),
-                  unsigned(t.minute), unsigned(t.second));
-  else Serial.println("RTC unavailable");
+  if (service.read(t)) {
+    printLocalAndUtc(t.epoch());
+    Serial.println();
+  } else Serial.println("RTC unavailable");
 }
 
 void handleTime(bool online) {
