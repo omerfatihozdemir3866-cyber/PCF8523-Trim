@@ -1,9 +1,16 @@
+// Set true only on a PCF8523 board wired for standard battery switchover.
+// false preserves the current mode. It does not disable an existing backup.
+constexpr bool ENABLE_PCF8523_BACKUP = false;
 #include <PCF8523Trim.h>
+#include <PCF8523TrimTime.h>
 PCF8523Trim device;
 
+#include "BackupCheck.h"
 void setup() {
   Serial.begin(115200);
   Wire.begin();
+  pcf8523trim_time::I2cClock batteryClock;
+  checkBackup(batteryClock);
   Wire.setClock(100000);
 }
 

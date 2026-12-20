@@ -4,7 +4,9 @@
 
 Mevcut ayarı ve ölçülen ppm değerini kullanarak iki kalibrasyon modu için öneri hesaplar. İleri giden saat için pozitif ppm gir. Örnekteki 10 ppm yapay bir değerdir. Örnek çipe yazmaz. Gerçek ölçümle ayar uyguladıktan sonra sapmayı yeniden ölç.
 
-**Deneysel 0.3.1.** Yazmaçlar yazılımla taklit edildi. Fiziksel PCF8523 testi henüz yapılmadı.
+**Deneysel 0.3.2.** Yazmaçlar yazılımla taklit edildi. Fiziksel PCF8523 testi henüz yapılmadı.
+
+**PCF8523 yedek pili.** Tek saatli örneklerde başlangıçta pil geçiş modu okunur. Uygun pil ve bağlantıyı doğruladıktan sonra standart geçiş için örneğin başındaki `ENABLE_PCF8523_BACKUP` değerini `true` yap. Varsayılan `false` mevcut ayarı korur. Seri monitör uyarılarını kontrol et. Ayarın okunması pilin sağlam olduğunu kanıtlamaz. Ana beslemeyi kesip internet kapalıyken saatin ilerlediğini doğrula.
 
 ## Telefonla Wi-Fi kurulumu
 
@@ -12,14 +14,15 @@ Mevcut ayarı ve ölçülen ppm değerini kullanarak iki kalibrasyon modu için 
 2. Seri monitörü 115200 baud ile aç ve kartı yeniden başlat. Kayıtlı ağa bağlanamazsa seri monitördeki `RTC-Clock-Setup-…` ağına telefonla katıl. Aynı ekranda yazan geçici anahtarı kullan. Telefon internet olmadığı için uyarırsa bağlı kal.
 3. Sayfa açılmazsa [192.168.4.1](http://192.168.4.1/) adresini aç. TR / EN ile dili seç. 2,4 GHz ağını seçip parolanı gir ve **Bağlan** düğmesine dokun. Bilgiler ESP32'de saklanır. Ev ağının şifresi kaynak koduna yazılmaz.
 4. Kurulum süresi 180 saniyedir. Gerekirse kartı yeniden başlat. Geçerli RTC saati portal açıkken ve internet yokken okunur. Seri çıktıyı paylaşma. Telefonla kurulum henüz fiziksel kart üzerinde denenmedi.
+5. Portal kapandığında veya bağlantı kesildiğinde PhoneSetup kayıtlı ağı hemen, ardından 30 saniyede bir dener. Portal açıkken ek deneme yapmaz. Ağ kaydı yoksa kurulum için kartı yeniden başlat.
 
 ## Kurulum ve kullanım
 
-1. Arduino IDE'de ESP32 kart paketinin 3.x sürümünü kullan. [ZIP dosyasını](https://github.com/omerfatihozdemir3866-cyber/PCF8523-Trim/archive/refs/tags/v0.3.1.zip) indir ve Taslak → Kütüphane Ekle → .ZIP Kütüphanesi Ekle adımlarını izle.
+1. Arduino IDE'de ESP32 kart paketinin 3.x sürümünü kullan. [ZIP dosyasını](https://github.com/omerfatihozdemir3866-cyber/PCF8523-Trim/archive/refs/tags/v0.3.2.zip) indir ve Taslak → Kütüphane Ekle → .ZIP Kütüphanesi Ekle adımlarını izle.
 2. PCF8523 modelini kart üzerindeki işaretten doğrula. Tek başına 0x68 adresi yeterli değildir. SDA, SCL, ortak GND, güç ve sinyal seviyelerini modülün belgesine göre kontrol et. ESP32 sinyal uçlarına doğrudan 5 V bağlama.
 3. QuickStart örneğini aç. Seri monitörde 115200 baud seç. Dönüş değerlerini kontrol et.
 
-## Otomatik saat eşitleme (0.3.1)
+## Otomatik saat eşitleme (0.3.2)
 
 [AutoSync örneği](examples/AutoSync/AutoSync.ino) tek başına çalışır. QuickStart eski davranışını korur. Wi-Fi ayarlarını yalnızca kendi kopyana gir. Boş bırakırsan sadece RTC kullanılır. Kartın saatini değiştirmeden önce modül modelini doğrula.
 

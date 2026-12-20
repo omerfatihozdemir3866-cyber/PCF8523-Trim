@@ -1,3 +1,6 @@
+// Set true only on a PCF8523 board wired for standard battery switchover.
+// false preserves the current mode. It does not disable an existing backup.
+constexpr bool ENABLE_PCF8523_BACKUP = false;
 #include <WiFi.h>
 #include <PCF8523TrimTime.h>
 
@@ -6,9 +9,12 @@ AutoClock clockService;
 const char *ssid = "";      // Leave blank for RTC-only operation
 const char *password = "";  // Keep credentials out of version control
 
+#include "BackupCheck.h"
 void setup() {
   Serial.begin(115200);
   Wire.begin();
+  pcf8523trim_time::I2cClock batteryClock;
+  checkBackup(batteryClock);
   if (*ssid) {
     WiFi.mode(WIFI_STA);
     WiFi.setAutoReconnect(true);

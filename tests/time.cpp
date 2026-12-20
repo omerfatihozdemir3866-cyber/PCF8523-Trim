@@ -36,6 +36,17 @@ int main() {
   Wire.address = 0x68;
   I2cClock rtc;
   assert(rtc.begin());
+  uint8_t mode = 0;
+  Wire.regs[2] = 0xEB;
+  assert(rtc.readPowerMode(mode) && mode == 7);
+  Wire.failWrite = true;
+  assert(!rtc.enableStandardBackup());
+  Wire.failWrite = false;
+  assert(rtc.enableStandardBackup() && Wire.regs[2] == 0x0B);
+  assert(rtc.readPowerMode(mode) && mode == 0);
+  Wire.shortRead = true;
+  assert(!rtc.readPowerMode(mode));
+  Wire.shortRead = false;
   DateTime t = {2024,2,29,23,59,59}, out;
   assert(rtc.write(t) && rtc.read(out) && out.epoch()==t.epoch());
   t.year = 2023;

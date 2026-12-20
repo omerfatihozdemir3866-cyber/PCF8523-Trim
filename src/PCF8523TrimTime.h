@@ -22,7 +22,17 @@ class I2cClock {
   bool read(DateTime &utc);
   bool write(const DateTime &utc);
   explicit I2cClock(TwoWire &bus = Wire) : bus_(bus) {}
-  bool enableStandardBackup() { return update(2, 0xE0); }
+  // PM[2:0] in Control_3. A mode read cannot verify the battery itself.
+  bool readPowerMode(uint8_t &mode) {
+    uint8_t v;
+    if (!fetch(2, &v, 1)) return false;
+    mode = v >> 5;
+    return true;
+  }
+  bool enableStandardBackup() {
+    uint8_t mode;
+    return update(2, 0xE0) && readPowerMode(mode) && mode == 0;
+  }
  private:
   bool update(uint8_t reg, uint8_t clearBits, uint8_t setBits = 0);
   TwoWire &bus_;
