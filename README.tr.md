@@ -4,7 +4,7 @@
 
 Mevcut ayarı ve ölçülen ppm değerini kullanarak iki kalibrasyon modu için öneri hesaplar. İleri giden saat için pozitif ppm gir. Örnekteki 10 ppm yapay bir değerdir. Örnek çipe yazmaz. Gerçek ölçümle ayar uyguladıktan sonra sapmayı yeniden ölç.
 
-**Deneysel 0.3.2.** Yazmaçlar yazılımla taklit edildi. Fiziksel PCF8523 testi henüz yapılmadı.
+**Deneysel 0.3.3.** Yazmaçlar yazılımla taklit edildi. Fiziksel PCF8523 testi henüz yapılmadı.
 
 **PCF8523 yedek pili.** Tek saatli örneklerde başlangıçta pil geçiş modu okunur. Uygun pil ve bağlantıyı doğruladıktan sonra standart geçiş için örneğin başındaki `ENABLE_PCF8523_BACKUP` değerini `true` yap. Varsayılan `false` mevcut ayarı korur. Seri monitör uyarılarını kontrol et. Ayarın okunması pilin sağlam olduğunu kanıtlamaz. Ana beslemeyi kesip internet kapalıyken saatin ilerlediğini doğrula.
 
@@ -20,11 +20,11 @@ Mevcut ayarı ve ölçülen ppm değerini kullanarak iki kalibrasyon modu için 
 
 ## Kurulum ve kullanım
 
-1. Arduino IDE'de ESP32 kart paketinin 3.x sürümünü kullan. [ZIP dosyasını](https://github.com/omerfatihozdemir3866-cyber/PCF8523-Trim/archive/refs/tags/v0.3.2.zip) indir ve Taslak → Kütüphane Ekle → .ZIP Kütüphanesi Ekle adımlarını izle.
+1. Arduino IDE'de ESP32 kart paketinin 3.x sürümünü kullan. [ZIP dosyasını](https://github.com/omerfatihozdemir3866-cyber/PCF8523-Trim/archive/refs/tags/v0.3.3.zip) indir ve Taslak → Kütüphane Ekle → .ZIP Kütüphanesi Ekle adımlarını izle.
 2. PCF8523 modelini kart üzerindeki işaretten doğrula. Tek başına 0x68 adresi yeterli değildir. SDA, SCL, ortak GND, güç ve sinyal seviyelerini modülün belgesine göre kontrol et. ESP32 sinyal uçlarına doğrudan 5 V bağlama.
 3. QuickStart örneğini aç. Seri monitörde 115200 baud seç. Dönüş değerlerini kontrol et.
 
-## Otomatik saat eşitleme (0.3.2)
+## Otomatik saat eşitleme (0.3.3)
 
 [AutoSync örneği](examples/AutoSync/AutoSync.ino) tek başına çalışır. QuickStart eski davranışını korur. Wi-Fi ayarlarını yalnızca kendi kopyana gir. Boş bırakırsan sadece RTC kullanılır. Kartın saatini değiştirmeden önce modül modelini doğrula.
 
