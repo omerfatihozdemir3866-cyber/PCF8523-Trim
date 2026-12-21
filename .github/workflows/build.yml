@@ -28,6 +28,7 @@ jobs:
         with:
           project-type: library
           compliance: specification
+          library-manager: update
 
   examples:
     runs-on: ubuntu-latest
